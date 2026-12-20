@@ -9,8 +9,9 @@ jobs:
 
       - name: Unzip project
         run: |
+          ls -la
           mkdir work
-          unzip -q Orchard_V1_8_9-Full-AimAssistWeaponOnly.zip -d work
+          unzip -q orchard.zip -d work
           mv work/*/ app
           grep -n "List.of(conditionLabels" app/src/main/java/orchard/module/combat/AimAssistModule.java
 
