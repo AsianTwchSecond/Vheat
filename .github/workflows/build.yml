@@ -10,14 +10,9 @@ jobs:
       - name: Unzip project
         run: |
           mkdir work
-          unzip -q Orchard_V1_8_9-SourcedByLorex.zip -d work
+          unzip -q Orchard_V1_8_9-Full-AimAssistWeaponOnly.zip -d work
           mv work/*/ app
-
-      - name: Aim Assist default to Weapon Only
-        working-directory: app
-        run: |
-          sed -i 's/toSelectOptions(conditionLabels), List.of())/toSelectOptions(conditionLabels), List.of(conditionLabels[0]))/' src/main/java/orchard/module/combat/AimAssistModule.java
-          grep -n "List.of(conditionLabels" src/main/java/orchard/module/combat/AimAssistModule.java
+          grep -n "List.of(conditionLabels" app/src/main/java/orchard/module/combat/AimAssistModule.java
 
       - uses: actions/setup-java@v4
         with:
